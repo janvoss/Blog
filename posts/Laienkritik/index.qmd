@@ -1,0 +1,36 @@
+---
+title: "Laienkritik und Wissenschaft"
+subtitle: "WIP. Nicht zitieren"
+author: "Jan S. Voßwinkel"
+date: "2026-08-31"
+# categories: [news] 
+lang: de
+format:
+  html:
+    number-sections: true
+    code-fold: true
+    code-overflow: wrap
+draft: true
+draft-mode: unlinked
+---
+
+
+# Einleitung
+
+Das Versprechen der Aufklärung ist radikal demokratisch: Erkenntnis ist kein Privileg des Standes oder der Herkunft. Jeder darf mitdenken, jeder darf hinterfragen, und jeder kann im Recht sein. Wissenschaft ist kein geschlossener Zirkel, sondern ein offenes Gespräch, das von neuen Perspektiven lebt. Doch dieses Versprechen hat eine Kehrseite, die heute oft vergessen wird: Die Freiheit des Denkens entbindet nicht von der Pflicht zur Auseinandersetzung mit dem, was bereits gedacht wurde.
+
+# Die statistische Wahrheit des Laientums
+
+Niemandem ist der Zugang zu guten Argumenten verwehrt. Auch als wissenschaftlicher Laie kann man eine valide Beobachtung machen oder einen klugen Schluss ziehen. Die Realität des modernen Erkenntnisstandes ist jedoch ernüchternd: Die Wahrscheinlichkeit, dass ein spontaner Einfall zu komplexen Themen wie Ökonomie, Klimatologie oder Epidemiologie nicht bereits in irgendeiner Form durchdacht, geprüft und modifiziert wurde, geht gegen Null. Wissenschaft ist ein gigantischer, historischer Filter. Wer glaubt, das Rad im Vorbeigehen neu erfunden zu haben, ignoriert meist nur die Bibliotheken der Vergangenheit.
+
+# Teilhabe erfordert Arbeit
+
+Echte Kritik an der Wissenschaft setzt voraus, dass man sich auf ihre Spielregeln einlässt. Wer wissenschaftliche Erkenntnisse bereichern oder korrigieren will, muss die bestehende Argumentationskette an der Stelle betreten, an der sie sich aktuell befindet. Wer dagegen den Stand der Forschung pauschal verwirft, verweigert nicht nur den Diskurs – er entzieht sich ihm. Man kann ein Gebäude nicht umbauen, wenn man sich weigert, das Fundament überhaupt zu betreten. Wer den Konsens ignoriert, betreibt keine Aufklärung, sondern Selbstgespräche.
+
+# Die Falle der großen Gesten
+
+Besonders sichtbar wird diese Haltung in Modewörtern der öffentlichen Debatte: „Wir müssen die Wirtschaft / die Mobilität / die Gesellschaft völlig neu denken.“ Solche Phrasen klingen revolutionär, führen in der Praxis aber fast immer ins Nichts. Sie tun so, als stünden wir vor einer leeren Leinwand. Doch komplexe Systeme lassen sich nicht auf einem Reißbrett neu entwerfen, ohne massenhaft unberechenbare Nebenwirkungen zu erzeugen. Echter Fortschritt entsteht selten durch die große Geste des Nullsetzens, sondern durch das mühsame, präzise Korrigieren an den Rändern des bestehenden Wissens.
+
+# Die Kulturleistung der eigenen Begrenztheit
+
+Wir verlieren das Wertvollste unserer Gesellschaft, wenn wir den Respekt vor der wissenschaftlichen Methode aufgeben. Dieser Respekt verlangt eine fundamentale Kulturleistung: *Epistemische Demut*. Wir müssen aushalten lernen, dass wir nicht alles verstehen können, dass komplexe Sachverhalte komplexe Antworten erfordern und dass die eigene Anschauung schlicht falsch sein kann. Das Recht, recht zu haben, gibt es in der Wissenschaft nicht umsonst – man bezahlt es mit der ständigen Bereitschaft, sich eines Besserren belehren zu lassen.
