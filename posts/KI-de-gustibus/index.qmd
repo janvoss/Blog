@@ -393,127 +393,6 @@ Unter der externen Vorgabe muss gelten $K\cdot E = \bar{Y}$. Im Steady State unt
 Da $\bar{Y}$ zu jedem Zeitpunkt erreicht werden muss und es ausgehend von $Y^* < \bar{Y}$ keinen Anreiz gibt, das Mindestniveau zu übererfüllen, unterscheiden sich die Wege vom Muster her nicht zwischen dynamischen Optimierern und rein hedonistischen statischen Optimierern. Zu jedem Zeitpunkt muss die Mindestvorgabe erreicht werden, da das Humankapital dafür zu Beginn der Anpassung noch relativ gering ist, muss das Ausmaß der Anstrengung zunächst sehr hoch sein, mit dem Anwachsen von $K_t$ wird es dann immer geringer ($\bar{Y}$ wird nicht übererfüllt) und im Steady State entspricht es dann genau $\bar{E}^*$.
 
 
-```{r}
-#| message: false
-#| warning: false
-#| fig-cap: "Caption"
-
-
-library(tidyverse)
-
-# ==============================================================================
-# 1. Globale Modellparameter & Steady-State-Berechnung
-# ==============================================================================
-i_val   <- 0.05    # Diskontsatz
-theta_E <- 1.0     # Parameter des Arbeitsleids
-delta   <- 0.05    # Abschreibungsrate des Humankapitals
-T_max   <- 60      # Simulationshorizont
-dt      <- 0.5     # Schrittweite
-
-# Analytische Steady-State-Werte
-E_star <- sqrt((i_val + 2 * delta) / (theta_E * (i_val + delta)))
-K_star <- E_star / delta
-Y_star <- K_star * E_star
-
-# Startwerte für die beiden Szenarien
-K_0_low  <- 5.0    # Unterausstattung (K_0 < K*)
-K_0_high <- 20.0   # Unterausstattung, aber höherer Startwert
-
-# ==============================================================================
-# 2. Hilfsfunktion für die Simulation
-# ==============================================================================
-sim_path <- function(K_0_val, label) {
-  times <- seq(0, T_max, by = dt)
-  
-  # Jacobi-Matrix & Eigenwert für die Sattelpfad-Dynamik
-  beta    <- theta_E + 1 / (E_star^2)
-  det_J   <- -delta * (i_val + delta) - 1 / (beta * K_star^2)
-  lambda  <- (i_val - sqrt(i_val^2 - 4 * det_J)) / 2
-  slope_E <- lambda + delta
-  
-  data.frame(time = times) %>% 
-    mutate(
-      K      = K_star + (K_0_val - K_star) * exp(lambda * time),
-      E      = E_star + slope_E * (K - K_star),
-      Y      = K * E,
-      
-      # Wohlfahrts-Integral W(t)
-      U_flow = exp(-i_val * time) * (log(Y) - (theta_E / 2) * E^2),
-      U      = cumsum((U_flow + lag(U_flow, default = U_flow[1])) / 2 * dt),
-      
-      Szenario = label
-    )
-}
-
-# ==============================================================================
-# 3. Daten zusammenführen & Referenz-Dataframe für Steady States
-# ==============================================================================
-df_sim <- bind_rows(
-  sim_path(K_0_low,  "Niedriges Startkapital (K₀ = 5)"),
-  sim_path(K_0_high, "Hohes Startkapital (K₀ = 45)")
-)
-
-df_long <- df_sim %>% 
-  pivot_longer(cols = c(K, E, Y, U), names_to = "Variable", values_to = "Wert") %>% 
-  mutate(Variable = factor(Variable, levels = c("K", "E", "Y", "U")))
-
-# Dataframe für die gestrichelten Steady-State-Linien (E_star, K_star, Y_star)
-df_ss <- data.frame(
-  Variable   = factor(c("K", "E", "Y"), levels = c("K", "E", "Y", "U")),
-  yintercept = c(K_star, E_star, Y_star)
-)
-
-facet_labels <- c(
-  K = "Humankapital (K)",
-  E = "Eigene Anstrengung (E)",
-  Y = "Output (Y)",
-  U = "Kumulierte Wohlfahrt W(t)"
-)
-
-# ==============================================================================
-# 4. ggplot
-# ==============================================================================
-ggplot(df_long, aes(x = time, y = Wert, color = Szenario, linetype = Szenario)) +
-  # Gestrichelte Benchmark-Linien für Steady States in den Facets K, E, Y
-  geom_hline(
-    data = df_ss, 
-    aes(yintercept = yintercept), 
-    color = "gray40", 
-    linetype = "dashed", 
-    linewidth = 0.8
-  ) +
-  # Dynamische Pfade
-  geom_line(linewidth = 1.2) +
-  facet_wrap(
-    ~ Variable, 
-    scales = "free_y", 
-    ncol = 2,
-    labeller = as_labeller(facet_labels)
-  ) +
-  scale_color_manual(values = c(
-    "Niedriges Startkapital (K₀ = 5)" = "#2b5c8f",
-    "Hohes Startkapital (K₀ = 45)"   = "#d95f02"
-  )) +
-  scale_linetype_manual(values = c("solid", "dotdash")) +
-  labs(
-    title = "Sattelpfad-Dynamik für unterschiedliche Startniveaus",
-    subtitle = expression(paste("Gestrichelte graue Linien markieren die Steady-State-Niveaus ", bar(K)^"*", ", ", bar(E)^"*", " und ", bar(Y)^"*")),
-    x = "Zeit (t)", 
-    y = "Niveau",
-    color = "Ausgangsniveau:",
-    linetype = "Ausgangsniveau:"
-  ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    legend.box = "horizontal",
-    plot.title = element_text(face = "bold", size = 15),
-    strip.text = element_text(face = "bold", size = 12),
-    panel.grid.minor = element_blank()
-  )
-
-```
-
 
 ## Der Effekt von KI auf eigene Anstrengung und den Aufbau von Humankapital 
 
@@ -523,7 +402,7 @@ Wir modellieren die KI-Nutzung $A_t$ als perfektes Substitut zur eigenen Anstren
 
 $$Y_t = K_t (E_t + A_t)$$
 
-Die Integration der KI erweitert den Handlungsraum des Agenten, verändert aber auch die Struktur des Arbeitsleids. Wir nehmen an, dass die Nutzung von KI-Diensten zwar eine gewisse kognitive Belastung (z. B. Formulierung von Prompts, Überprüfung auf Plausibilität) mit sich bringt, diese jedoch strikt geringer ist als die klassische Anstrengung ohne KI: $\theta_E > \theta_A$. Die modifizierte Nutzenfunktion lautet:
+Die Integration der KI erweitert den Handlungsraum der lernenden Person und verändert  die Struktur des Arbeitsleids. Wir nehmen an, dass die Nutzung von KI-Diensten zwar eine gewisse kognitive Belastung (z. B. Formulierung von Prompts, Überprüfung auf Plausibilität) mit sich bringt, diese jedoch strikt geringer ist als die klassische Anstrengung ohne KI: $\theta_E > \theta_A$. Die modifizierte Nutzenfunktion lautet:
 
 $$U(Y_t, E_t, A_t) = \ln(K_t (E_t + A_t)) - \frac{\theta_E}{2} E_t^2 - \frac{\theta_A}{2} A_t^2$$
 
@@ -531,13 +410,13 @@ Die Restriktion der Wissensakkumulation bleibt unverändert: Die KI lernt nicht 
 
 $$\dot{K}_t = E_t - \delta K_t$$
 
-Das neue Optimierungsproblem des Agenten besteht nun in der simultanen Wahl der optimalen Pfade für $E_t$ und $A_t$. Die Hamilton-Funktion erweitert sich zu:
+Das neue Optimierungsproblem besteht nun in der simultanen Wahl der optimalen Pfade für $E_t$ und $A_t$. Die Hamilton-Funktion erweitert sich zu:
 
 $$\mathcal{H} = \ln(K_t(E_t + A_t)) - \frac{\theta_E}{2} E_t^2 - \frac{\theta_A}{2} A_t^2 + \mu_t (E_t - \delta K_t)$$
 
 ### Die Bedingungen erster Ordnung und die Substitutionslogik
 
-Die simultane Optimierung über die beiden Kontrollvariablen liefert  Bedingungen erster Ordnung für einen inneren Lösungs-Pfad:
+Die simultane Optimierung über die beiden Kontrollvariablen liefert Bedingungen erster Ordnung für einen inneren Lösungs-Pfad:
 
 1. **Nachfrage nach KI-Delegation ($A_t$):**
 
@@ -549,12 +428,11 @@ $$\frac{\partial \mathcal{H}}{\partial A_t} = 0 \quad \Rightarrow \quad \frac{1}
 $$\frac{\partial \mathcal{H}}{\partial E_t} = 0 \quad \Rightarrow \quad \frac{1}{E_t + A_t} - \theta_E E_t + \mu_t = 0$$
 
 
-
 Setzt man die Bedingung für die KI-Nachfrage ($\frac{1}{E_t+A_t} = \theta_A A_t$) in die Bedingung für die eigene Anstrengung ein, offenbart sich die zentrale ökonomische Substitutionslogik des Modells:
 
 $$\mu_t = \theta_E E_t - \theta_A A_t$$
 
-Der Schattenpreis des Wissens ($\mu_t$) entspricht in jedem Zeitpunkt der Differenz der marginalen Disutilitäten zwischen eigener kognitiver Arbeit und KI-Delegation. Diese Gleichung steuert die Aufteilung: Wenn der Agent sein Humankapital intertemporal hoch bewertet (hohes $\mu_t$), nimmt er freiwillig ein höheres Grenzleid beim Lernen in Kauf und wählt $E_t > A_t$.
+Der Schattenpreis des Wissens ($\mu_t$) entspricht in jedem Zeitpunkt der Differenz des Grenzleids bei eigener kognitiver Arbeit und KI-Delegation. Diese Gleichung steuert die Aufteilung: Wenn die lernende Person ihr Humankapital intertemporal hoch bewertet (hohes $\mu_t$), nimmt sie freiwillig ein höheres Grenzleid beim Lernen in Kauf und wählt $E_t > A_t$.
 
 Die Euler-Gleichung für die Bewegung des Schattenpreises bleibt strukturell identisch zum Basismodell, da der Grenznutzen des Kapitals ($\frac{\partial \mathcal{H}}{\partial K_t} = \frac{1}{K_t}$) von der Aufteilung zwischen $E_t$ und $A_t$ unberührt bleibt:
 
