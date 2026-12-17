@@ -23,7 +23,7 @@ Text
 
 # Bildung -- ein Grundmodell
 
-Bildung bedeutet, dass wir etwas dazulerenen, dass wir etwas können, was wir vorher noch nicht konnten, dass wir mehr aus unseren Anstrengungen machen können. 
+Bildung bedeutet, dass jemand etwas dazulerent, dass eine Person etwas kann, was sie vorher noch nicht konnte, dass sie mehr aus unseren Anstrengungen machen kann, dass sie durch Anstrengungen mehr aus sich machen kann. 
 
 Im ökonomischen Kontext ist der Begriff Humankapital üblich geworden, um zu beschreiben, dass jemand produktiver werden/ dazulernen kann. Dieses Humankapital kann bewusst aufgebaut werden oder sich aber als Nebenprodukt anderer Entscheidungen ergeben. 
 
@@ -33,7 +33,7 @@ Im ökonomischen Kontext ist der Begriff Humankapital üblich geworden, um zu be
 
 Sei $$Y_t=K_t \cdot E_t$$, wobei $Y_t$ das Ergebnis einesr Anstrenung ist (eine glöste Aufgabe, eine geschriebene Hausarbeit, ...), $K_t$ die zu einem bestimmten Zeitpunkt $t$ vorhandenen Fähigkeiten (das Humankapital) und $E_t$ die jeweiligen Anstrengungen (effort) bezeichnen. 
 
-Das Ergebnis der Anstrengung $Y$ hat nicht aus sich heraus einen Wert, sondern stiftet Nutzen in Form von Freude, Stolz über das Geleistete, Belohnungen usw. Nehmen wir an, dass wir eine Funktion mit positivem aber abnehmenden Grenznutzen haben $U(Y_t)=ln(Y_t)$. Man freut sich also über zusätzliche Ergebnisse, aber die zustätzliche Freude wird immer geringer.
+Das Ergebnis der Anstrengung $Y$ hat nicht aus sich heraus einen Wert, sondern stiftet Nutzen in Form von Freude, Stolz über das Geleistete, Belohnungen usw. Die Nutzenfunktion habe einen positiven aber abnehmenden Grenznutzen $U(Y_t)=ln(Y_t)$. Man freut sich also über zusätzliche Ergebnisse, aber die zustätzliche Freude wird immer geringer.
 
 [hier ein plot]::
 
@@ -59,7 +59,7 @@ df %>% ggplot(aes(Y, U))+
          y="Nutzen U aus Y")
 ```
 
-Nehmen wir ferner an, dass Anstrengungen tatsächlich anstrengend sind. Anstrengungen führen zu Erschöpfung, Langeweile, usw. Dieser Rückgang an Freude über das Ergebnis durch die Anstrengung habe die Form $\frac{\theta_E}{2}E^2$. Je mehr das Individuum sich anstrengt, desto erschöpfter ist es und je mehr es sich bereits angestrengt hat, desto größer ist die zusätzliche Erschöpfung.
+Angenommen ist, dass Anstrengungen tatsächlich anstrengend sind. Anstrengungen führen zu Erschöpfung, Langeweile, usw. Dieser Rückgang an Freude über das Ergebnis durch die Anstrengung habe die Form $\frac{\theta_E}{2}E^2$. Je mehr das Individuum sich anstrengt, desto erschöpfter ist es und je mehr es sich bereits angestrengt hat, desto größer ist die zusätzliche Erschöpfung.
 
 Der Nettonutzen ist also $$U(K_t, E_t)=ln(K_t \cdot E_t)-\frac{\theta_E}{2}E^2$$.
 
@@ -108,7 +108,7 @@ Da dieser Ausdruck unabhängig von $K_t$ und der Zeit $t$ ist, wählt das statis
 
 ### Der zufällige Auf- oder Abbau von Humankapital
 
-Bislang haben wir uns nur angeschaut, wie die nutzenmaximierende Menge zu einem bestimmten Zeitpunkt ermittelt wird, wenn ein bestimmtes Niveau von Humankapital gegeben ist und wenn man nur diesen Zeitpunkt betrachtet. Es geht also nur ein momentbezogener hedonistisches Nutzen in die Überlegungen ein. 
+Bislang wurde nur betrachtet, wie die nutzenmaximierende Menge zu einem bestimmten Zeitpunkt ermittelt wird, wenn ein bestimmtes Niveau von Humankapital gegeben ist und wenn man nur diesen Zeitpunkt betrachtet. Es geht also nur ein momentbezogener hedonistisches Nutzen in die Überlegungen ein. 
 
 Humankapital bildet sich bestimmt aus ganz vielen Einflüssen: Genetischer Zufall (Talent), Erziehung, zufällige Erlebnisse. Humankapital bildet sich aber zummindest bestimmt *auch* durch Anstrengung. 
 
@@ -186,7 +186,7 @@ ggplot(df_long, aes(x = time, y = Wert)) +
   facet_wrap(~ Variable, scales = "free_y", ncol = 2,
              labeller = as_labeller(facet_labels)) +
   labs(
-    title = "Dynamik des Lagrange-Agenten mit kumulierter Wohlfahrt",
+    title = "Hedonistisches Lernen",
     subtitle = expression(paste("Das Nutzenintegral ", W(t) == int(exp(-i*s)*U(s)*ds, 0, t), " flacht asymptotisch gegen das Gesamtpotenzial ab")),
     x = "Zeit (t)", 
     y = "Niveau"
@@ -218,7 +218,7 @@ $$\max_{E_t} \int_{0}^{\infty} e^{-\rho t} \left( \ln(K_t E_t) - \frac{\theta_E}
 
 unter der Nebenbedingung $$\dot{K}_t = E_t - \delta K_t$$ sowie gegebenem Anfangskapital $K_0 > 0$.
 
-Zur Lösung dieses Problems formulieren wir die zugehörige **Hamilton-Funktion** [^1].
+Zur Lösung dieses Problems kann man die dazugehörige **Hamilton-Funktion** [^1] formulieren.
 
 $$\mathcal{H} = \ln(K_t E_t) - \frac{\theta_E}{2} E_t^2 + \mu_t (E_t - \delta K_t)$$
 
@@ -228,7 +228,7 @@ Dabei bezeichnet $\mu_t$ den dynamischen Schattenpreis des Humankapitals. Es ist
 
 Die Hamilton-Funktion besteht aus zwei Teilen. Der erste Teil enthält das bekannte statische Optimierungsproblem. Der zweite Teil beinhaltet die Berücksichtigung der Dynamik: Durch die Wahl von $E_t$ wird die Entwicklung von $K_t$ beeinflusst.
 
-### Bedingung für die Kontrollvariable (Anstrengung)
+### Der Schattenpreis als Funktion der Anstrengung
 
 Die Bedingungen erster Ordnung für einen inneren Lösungs-Pfad ergeben sich aus der Ableitung nach der Kontrollvariablen $E_t$ sowie der Bewegungsgleichung für den Schattenpreis $\mu_t$:
 
@@ -241,10 +241,11 @@ $$\mu_t = \theta_E E_t - \frac{1}{E_t}$$
 
 Diese Gleichung zeigt den zentralen Trade-off: Der Schattenpreis $\mu_t$ entspricht dem Grenzarbeitsleid der Anstrengung ($\theta_E E_t$) abzüglich des direkten Grenznutzens aus dem aktuellen Output ($1/E_t$).
 
-### Euler-Gleichung (Bewegung des Schattenpreises)
+### Veränderung des Schattenpreises
 
+Die Veränderung des Schattenpreises lässt sich formuliere als
 
-$$\dot{\mu}_t =  \rho \mu_t - \frac{\partial \mathcal{H}}{\partial K_t} \quad \Rightarrow \quad \dot{\mu}_t = \rho \mu_t - \left( \frac{1}{K_t} - \mu_t \delta \right)$$
+$$\dot{\mu}_t =  \rho \mu_t - \frac{\partial \mathcal{H}}{\partial K_t}  = \rho \mu_t - \left( \frac{1}{K_t} - \mu_t \delta \right)$$
 
 Zusammengefasst beschreibt diese Differentialgleichung die Dynamik des Schattenpreises über die Zeit:[^1]
 
@@ -257,28 +258,35 @@ $$\dot{\mu}_t = (\rho + \delta) \mu_t - \frac{1}{K_t}$$
 
 ### Konvergenz von $E$, $K$ und $\mu$
 
-Um die Entwicklung der Anstrengung $E_t$ in Abhängigkeit vom Humankapitalstock $K_t$ darzustellen, eliminieren wir den Schattenpreis $\mu_t$. Dazu leiten wir die Optimalitätsbedingung $\mu_t = \theta_E E_t - \frac{1}{E_t}$ nach der Zeit $t$ ab:$$\dot{\mu}_t = \theta_E \dot{E}_t + \frac{1}{E_t^2} \dot{E}_t = \left( \theta_E + \frac{1}{E_t^2} \right) \dot{E}_t$$
+Um die Entwicklung der Anstrengung $E_t$ in Abhängigkeit vom Humankapitalstock $K_t$ darzustellen, wird der Schattenpreis $\mu_t$ eliminiert. Dazu wird die Optimalitätsbedingung $\mu_t = \theta_E E_t - \frac{1}{E_t}$ nach der Zeit $t$ abgeleitet:$$\dot{\mu}_t = \theta_E \dot{E}_t + \frac{1}{E_t^2} \dot{E}_t = \left( \theta_E + \frac{1}{E_t^2} \right) \dot{E}_t$$
 
-Setzen wir diesen Ausdruck sowie die Gleichung für $\mu_t$ in die Euler-Gleichung $\dot{\mu}_t$ ein, erhalten wir:$$\left( \theta_E + \frac{1}{E_t^2} \right) \dot{E}_t = (\rho + \delta) \left( \theta_E E_t - \frac{1}{E_t} \right) - \frac{1}{K_t}$$
+Setzt man diesen Ausdruck sowie die Gleichung für $\mu_t$ in die Euler-Gleichung $\dot{\mu}_t$ ein, erhält man:$$\left( \theta_E + \frac{1}{E_t^2} \right) \dot{E}_t = (\rho + \delta) \left( \theta_E E_t - \frac{1}{E_t} \right) - \frac{1}{K_t}$$
 
 Aufgelöst nach $\dot{E}_t$ ergibt sich zusammen mit der Zustandsgleichung des Humankapitals ein autonomes, zweidimensionales Differentialgleichungssystem, das die zeitliche Entwicklung von Kapitalstock und Anstrengung vollständig beschreibt:$$\dot{K}_t = E_t - \delta K_t$$
 
 $$\dot{E}_t = \frac{(\rho + \delta) \left( \theta_E E_t - \frac{1}{E_t} \right) - \frac{1}{K_t}}{\theta_E + \frac{1}{E_t^2}}$$
 
 
-Das System konvergiertin ein langfristiges stationäres Gleichgewicht (Steady State), in dem sich weder der Kapitalstock noch die Anstrengung weiter verändern ($\dot{K}_t = 0$ und $\dot{E}_t = 0$).
+Das System konvergiert in ein langfristiges stationäres Gleichgewicht (Steady State), in dem sich weder der Kapitalstock noch die Anstrengung weiter verändern ($\dot{K}_t = 0$ und $\dot{E}_t = 0$).
 
-Aus der Stationaritätsbedingung des Kapitals ($\dot{K}_t = 0$) folgt unmittelbar $$E^* = \delta K^* \quad \Rightarrow \quad K^* = \frac{E^*}{\delta}$$
+Aus der Stationaritätsbedingung des Kapitals ($\dot{K}_t = 0$) folgt, dass im steady state die Anstrengung gerade ausreicht, um das Vergessen auszugleichen: $$E^* = \delta K^* \quad \Rightarrow \quad K^* = \frac{E^*}{\delta}$$
 
 In einem stationären Zustand der Anstrengung ($\dot{E}_t = 0$) muss der Zähler der Differentialgleichung für $\dot{E}_t$ null werden:$$(\rho + \delta) \left( \theta_E E^* - \frac{1}{E^*} \right) - \frac{1}{K^*} = 0$$
 
-Setzen wir die Gleichgewichtsbedingung $K^* = E^* / \delta$ ein und multiplizieren die Gleichung mit $E^*$, ergibt sich:$$(\rho + \delta) \left( \theta_E (E^*)^2 - 1 \right) - \delta = 0$$
+Setzt man die Gleichgewichtsbedingung $K^* = E^* / \delta$ ein und multipliziert die Gleichung mit $E^*$, ergibt sich:$$(\rho + \delta) \left( \theta_E (E^*)^2 - 1 \right) - \delta = 0$$
 
-$$(\rho + \delta) \theta_E (E^*)^2 = \rho + 2\delta$$ Daraus resultieren die expliziten, konvergierenden Gleichgewichtswerte für die optimale Anstrengung $E^*$ und das langfristige Humankapital $K^*$:$$E^* = \sqrt{\frac{\rho + 2\delta}{\theta_E (\rho + \delta)}}$$
+Daraus resultieren die Werte im steady state für die optimale Anstrengung $E^*$ und das Humankapital $K^*$:$$E^* = \sqrt{\frac{\rho + 2\delta}{\theta_E (\rho + \delta)}}$$
 
 $$K^* = \frac{E^*}{\delta} = \sqrt{\frac{\rho + 2\delta}{\theta_E \delta^2 (\rho + \delta)}}$$
 
-Je geduldiger der Agent ist (je kleiner die Diskontrate $\rho$), desto höher liegt das Anstrengungsniveau $E^*$, gegen das das System konvergiert, und desto massiver ist der langfristig gesicherte Humankapitalstock $K^*$.
+Je geduldiger die lernende Person ist (je kleiner die Diskontrate $\rho$), desto höher liegt das Anstrengungsniveau $E^*$, gegen das das System konvergiert, und desto massiver ist der langfristig gesicherte Humankapitalstock $K^*$:
+
+$$\begin{align*}
+E^* &= \sqrt{\frac{\rho + 2\delta}{\theta_E (\rho + \delta)}} \\[6pt]
+\frac{\partial E^*}{\partial \rho} &= \frac{1}{2} \left( \frac{\rho + 2\delta}{\theta_E (\rho + \delta)} \right)^{-\frac{1}{2}} \cdot \frac{1}{\theta_E} \cdot \frac{1 \cdot (\rho + \delta) - (\rho + 2\delta) \cdot 1}{(\rho + \delta)^2} \\[6pt]
+&= \frac{1}{2} \sqrt{\frac{\theta_E (\rho + \delta)}{\rho + 2\delta}} \cdot \frac{-\delta}{\theta_E (\rho + \delta)^2} \\[6pt]
+&= -\frac{\delta}{2 \sqrt{\theta_E} \, (\rho + \delta)^{\frac{3}{2}} \sqrt{\rho + 2\delta}} < 0 \quad \text{für } \rho, \delta, \theta_E > 0.
+\end{align*}$$
 
 Wenn man davon ausgeht, dass die Parameter $\theta_E$, $\delta$ und $\rho$ individuell unterschiedlich sein können, dann können diese Parameter Unterschiede im individuellen Lernerfolg, d.h. im Aufbau von Humankapital, erklären. Über die subjektiven Arbeitsbedingungen und die subjektive Mühe des Lernens ($\theta_E$), die Vergesslichkeit oder Kurzlebigkeit des Gelernten ($\delta$) oder die Geduld bzw. die langfristigkeit des Planungshorizontes ($\rho$) zu sprechen ist vermutlich einfacher als über so komplizierte Ideen wie Talent, Begabung oder Intelligenz.
 
@@ -398,11 +406,11 @@ Da $\bar{Y}$ zu jedem Zeitpunkt erreicht werden muss und es ausgehend von $Y^* <
 
 Mit der breiten Verfügbarkeit generativer KI-Modelle ändert sich die Produktionsfunktion des kognitiven Outputs fundamental. KI ermöglicht es einem Individuum, kognitive Aufgaben zu *delegieren*, also kognitiven Output zu erzeugen, der nicht einer eigenen kognitiven Anstrengung entstammt . 
 
-Wir modellieren die KI-Nutzung $A_t$ als perfektes Substitut zur eigenen Anstrengung $E_t$ bei der unmittelbaren Output-Generierung. Hierbei wird unterstellt, dass das bereits vorhandene Humankapital $K_t$, auch auf die Nutzung von KI-Diensten wirkt: Ein Individuum mit hohem Fachwissen kann die KI-Dienste produktiver einsetzen als ein Novize. Die modifizierte Produktionsfunktion lautet:
+Hier wird die KI-Nutzung $A_t$ als perfektes Substitut zur eigenen Anstrengung $E_t$ modelliert. Dabei wird unterstellt, dass das bereits vorhandene Humankapital $K_t$, auch auf die Nutzung von KI-Diensten wirkt: Ein Individuum mit hohem Fachwissen kann die KI-Dienste produktiver einsetzen als ein Novize. Die modifizierte Produktionsfunktion lautet:
 
 $$Y_t = K_t (E_t + A_t)$$
 
-Die Integration der KI erweitert den Handlungsraum der lernenden Person und verändert  die Struktur des Arbeitsleids. Wir nehmen an, dass die Nutzung von KI-Diensten zwar eine gewisse kognitive Belastung (z. B. Formulierung von Prompts, Überprüfung auf Plausibilität) mit sich bringt, diese jedoch strikt geringer ist als die klassische Anstrengung ohne KI: $\theta_E > \theta_A$. Die modifizierte Nutzenfunktion lautet:
+Die Integration der KI erweitert den Handlungsraum der lernenden Person und verändert  die Struktur des Arbeitsleids. Angenommen ist, dass die Nutzung von KI-Diensten zwar eine gewisse kognitive Belastung (z. B. Formulierung von Prompts, Überprüfung auf Plausibilität) mit sich bringt, diese jedoch strikt geringer ist als die klassische Anstrengung ohne KI: $\theta_E > \theta_A$. Die modifizierte Nutzenfunktion lautet:
 
 $$U(Y_t, E_t, A_t) = \ln(K_t (E_t + A_t)) - \frac{\theta_E}{2} E_t^2 - \frac{\theta_A}{2} A_t^2$$
 
